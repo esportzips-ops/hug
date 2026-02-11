@@ -1,0 +1,124 @@
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body{
+  background:black;
+  font-family:sans-serif;
+  color:white;
+  overflow:hidden;
+}
+
+/* 3D Scene */
+.scene{
+  perspective:800px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  padding:20px;
+}
+
+.card{
+  width:100%;
+  max-width:350px;
+  padding:25px;
+  text-align:center;
+  background:rgba(255,255,255,0.1);
+  backdrop-filter:blur(12px);
+  border-radius:20px;
+  animation:float 6s ease-in-out infinite;
+  position:relative;
+}
+
+@keyframes float{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-10px);}
+}
+
+.neon{
+  font-size:20px;
+  text-shadow:0 0 10px #ff00c8,0 0 20px #ff00c8;
+}
+
+.type-text{
+  font-size:14px;
+  min-height:40px;
+  margin:10px 0;
+}
+
+.couple-svg{
+  width:120px;
+  margin:15px 0;
+}
+
+.proposal{
+  font-size:15px;
+  margin:10px 0;
+}
+
+.buttons{
+  display:flex;
+  justify-content:center;
+  gap:15px;
+  margin-top:10px;
+  flex-wrap:wrap;
+}
+
+button{
+  padding:8px 16px;
+  border:none;
+  border-radius:20px;
+  font-weight:bold;
+  cursor:pointer;
+  font-size:14px;
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.1);
+}
+
+#musicBtn{
+  background:#ff4d6d;
+  color:white;
+  margin-bottom:10px;
+}
+
+#musicBtn:hover{
+  background:white;
+  color:#ff4d6d;
+}
+
+#fireworks{
+  position:fixed;
+  top:0;
+  left:0;
+  pointer-events:none;
+}
+
+/* Heart Rain */
+#heart-container{
+  position:fixed;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+}
+
+.heart{
+  position:absolute;
+  top:-20px;
+  animation:fall linear infinite;
+}
+
+@keyframes fall{
+  to{transform:translateY(110vh);}
+}
+
+/* Mobile Adjustments */
+@media(max-width:400px){
+  .neon{font-size:18px;}
+  .proposal{font-size:14px;}
+}
