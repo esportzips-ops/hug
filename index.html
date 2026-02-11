@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ultimate Hug Day 💖</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Music -->
+<audio id="bgMusic" loop>
+  <source src="Ban Ja Rani.mp3" type="audio/mpeg">
+</audio>
+
+<div id="heart-container"></div>
+
+<div class="scene">
+  <div class="card">
+
+    <h1 class="neon">Happy Hug Day Gulugulu 🤗</h1>
+
+    <button id="musicBtn" onclick="toggleMusic()">🎵 Play Music</button>
+
+    <p id="typewriter" class="type-text"></p>
+
+    <!-- SVG Couple -->
+    <svg viewBox="0 0 200 200" class="couple-svg">
+      <circle cx="70" cy="80" r="18" fill="white"/>
+      <circle cx="130" cy="80" r="18" fill="white"/>
+      <rect x="60" y="100" width="80" height="60" rx="30" fill="white">
+        <animate attributeName="rx" values="30;40;30" dur="2s" repeatCount="indefinite"/>
+      </rect>
+    </svg>
+
+    <h2 class="proposal">Ban ja na meri valentine 💍</h2>
+
+    <div class="buttons">
+      <button onclick="acceptLove()">Sayad haan 💖</button>
+      <button id="noBtn">Bilkul nhi😄</button>
+    </div>
+
+  </div>
+</div>
+
+<canvas id="fireworks"></canvas>
+
+<script>
+/* Canvas Setup */
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+function resizeCanvas(){
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener("resize", resizeCanvas);
+
+/* Heart Rain */
+const container = document.getElementById("heart-container");
+for(let i=0;i<50;i++){
+  let heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML="❤️";
+  heart.style.left = Math.random()*100+"vw";
+  heart.style.animationDuration = (Math.random()*4+3)+"s";
+  heart.style.fontSize = (Math.random()*15+12)+"px";
+  container.appendChild(heart);
+}
+
+/* Typewriter */
+const text = "You are my today, tomorrow and forever. 💕";
+let i=0;
+function typeEffect(){
+  if(i<text.length){
+    document.getElementById("typewriter").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeEffect,40);
+  }
+}
+typeEffect();
+
+/* Run Away Button */
+const noBtn = document.getElementById("noBtn");
+
+function moveButton(){
+  noBtn.style.position="absolute";
+  noBtn.style.left = Math.random()*70+"%";
+  noBtn.style.top = Math.random()*70+"%";
+}
+
+noBtn.addEventListener("mouseover", moveButton);
+noBtn.addEventListener("touchstart", moveButton);
+
+/* Fireworks */
+function acceptLove(){
+  for(let i=0;i<100;i++){
+    setTimeout(()=>{
+      ctx.fillStyle = "hsl("+Math.random()*360+",100%,50%)";
+      ctx.beginPath();
+      ctx.arc(Math.random()*canvas.width,
+              Math.random()*canvas.height,
+              Math.random()*4+2,0,Math.PI*2);
+      ctx.fill();
+    },i*15);
+  }
+}
+
+/* Music Toggle */
+const music = document.getElementById("bgMusic");
+const musicBtn = document.getElementById("musicBtn");
+
+function toggleMusic(){
+  if(music.paused){
+    music.play();
+    musicBtn.innerHTML="⏸ Pause Music";
+  }else{
+    music.pause();
+    musicBtn.innerHTML="🎵 Play Music";
+  }
+}
+</script>
+
+</body>
+</html>
